@@ -180,4 +180,8 @@ function somarNumeros(numeros) {
 }
 console.log(somarNumeros([4, 5, 6]))
 
+/* Função que recebe como parâmetro um objeto e retorna um array de arrays(matriz), em que cada array é formado pelos pares chave/valor que corresponde a um atributo do objeto. */
+
+console.log(ObjetoParaArray({ nome: 'John', profissão: 'Engenheiro de Software'})) /* irá retornar [[ chave/valor ], [ chave/valor ] ] */
+
 

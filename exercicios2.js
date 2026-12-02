@@ -160,3 +160,24 @@ console.log(checarAnoBissexto(2020))
 console.log(checarAnoBissexto(2100))
 
 /* forma errada: (ano % 4 == 0 ) || (ano % 100 == 0 && ano % 400 == 0)*/
+
+/* Função que recebe um array de números, e retorna a soma de todo eles*/
+/* forEach:*/
+function somarNumeros(numeros) {
+    let resultado = 0
+    numeros.forEach(numero => resultado += numero)
+    return resultado 
+}
+console.log(somarNumeros([1, 2, 3]))
+
+/*for in:*/
+function somarNumeros(numeros) {
+    let resultado = 0
+    for(n in numeros) {
+        resultado += numeros[n]
+    }
+    return resultado
+}
+console.log(somarNumeros([4, 5, 6]))
+
+

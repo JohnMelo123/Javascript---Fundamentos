@@ -182,6 +182,22 @@ console.log(somarNumeros([4, 5, 6]))
 
 /* Função que recebe como parâmetro um objeto e retorna um array de arrays(matriz), em que cada elemento é um array é formado pelos pares chave/valor que corresponde a um atributo do objeto. */
 
+// Utilizando .push()
+function ObjetoParaArray(obj = {}) {
+    let matriz = [];
+
+    for (let e in obj) {
+        matriz.push([e, obj[e]]);
+    }
+
+    return matriz;
+}
+
+// Utilizando Object.entries()
+function ObjetoParaArray(obj = {}) {
+    return Object.entries(obj);
+}
+
 console.log(ObjetoParaArray({ nome: 'John', profissão: 'Engenheiro de Software'})) /* irá retornar [[ chave/valor ], [ chave/valor ] ] */
 
 

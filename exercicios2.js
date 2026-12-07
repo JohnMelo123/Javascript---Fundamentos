@@ -1,3 +1,5 @@
+const { isNumber } = require("lodash")
+
 // Função retornada com template string:
 function saudacao (nome) { 
     return 'Olá, ' + nome + '!'
@@ -192,12 +194,31 @@ function ObjetoParaArray(obj = {}) {
 
     return matriz;
 }
-
 // Utilizando Object.entries()
 function ObjetoParaArray(obj = {}) {
     return Object.entries(obj);
 }
 
 console.log(ObjetoParaArray({ nome: 'John', profissão: 'Engenheiro de Software'})) /* irá retornar [[ chave/valor ], [ chave/valor ] ] */
+
+// Função que recebe um array de produtos e retorna o total das depesas. (Os produtos possuem nome categoria e preço)
+
+function despesasTotais(produtos = [{}]) {
+  let total = 0
+  for(let p in produtos) { 
+    if(Object.values(produtos) === Number.isFinite(produtos)) {
+    total += Object.values(produtos[{p}])
+    }
+  }
+  return total
+}
+
+console.log(despesasTotais([{ nome: 'Notebook', categoria: 'Eletronicos', preco: 2500.99},
+  { nome: 'Nintendo Switch', categoria: 'Eletronicos', preco: 1710.55}
+]))
+console.log(despesasTotais([{ nome: 'Carro', categoria: 'Automóveis', preco: 10000.99},
+  { nome: 'ármario', categoria: 'Móveis', preco: 350.89}
+]))
+
 
 

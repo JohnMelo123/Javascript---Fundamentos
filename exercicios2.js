@@ -220,5 +220,18 @@ console.log(despesasTotais([{ nome: 'Carro', categoria: 'Automóveis', preco: 10
   { nome: 'ármario', categoria: 'Móveis', preco: 350.89}
 ]))
 
+/* Função que recebe um array com uma quantidade indeterminada de números, e retorna a média simples desses números.*/
+
+function calcularMedia(numeros = [...numeros]) {
+    let soma = 0
+    for ( let n in numeros) {
+        soma += numeros[n]
+    }
+    let media = soma / numeros.length
+    return media
+}
+console.log(calcularMedia([55, 45]))
+console.log(calcularMedia([1, 2, 3, 4, 5]))
+console.log(calcularMedia([0, 10]))
 
 

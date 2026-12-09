@@ -199,17 +199,26 @@ function ObjetoParaArray(obj = {}) {
 
 console.log(ObjetoParaArray({ nome: 'John', profissão: 'Engenheiro de Software'})) /* irá retornar [[ chave/valor ], [ chave/valor ] ] */
 
-// Função que recebe um array de produtos e retorna o total das depesas. (Os produtos possuem nome categoria e preço)
+// Função que recebe um array de produtos e retorna o total das despesas. (Os produtos possuem nome categoria e preço)
 
-function despesasTotais() {
-  
+function despesasTotais(produtos) {
+  let precoTotal = 0
+
+  produtos.forEach(function verificarDespesas(produto) {
+    precoTotal += produto.preco
+  })
+
+  return precoTotal
 }
 
-console.log(despesasTotais([{ nome: 'Notebook', categoria: 'Eletronicos', preco: 2500.99},
-  { nome: 'Nintendo Switch', categoria: 'Eletronicos', preco: 1710.55}
+console.log(despesasTotais([{nome: "Jornal online", categoria: "Informação", preco: 89.99},
+  { nome: "Cinema", categoria: "Entretenimento", preco: 150 }
 ]))
-console.log(despesasTotais([{ nome: 'Carro', categoria: 'Automóveis', preco: 10000.99},
-  { nome: 'ármario', categoria: 'Móveis', preco: 350.89}
+console.log(despesasTotais([{ nome: 'Notebook', categoria: 'Eletronicos', preco: 2500.99 },
+  { nome: 'Nintendo Switch', categoria: 'Eletronicos', preco: 1710.55 }
+]))
+console.log(despesasTotais([{ nome: 'Carro', categoria: 'Automóveis', preco: 10000.99 },
+  { nome: 'ármario', categoria: 'Móveis', preco: 350.89 }
 ]))
 
 /* Função que recebe um array com uma quantidade indeterminada de números, e retorna a média simples desses números.*/

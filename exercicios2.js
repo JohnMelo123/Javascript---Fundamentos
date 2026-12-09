@@ -202,7 +202,7 @@ console.log(ObjetoParaArray({ nome: 'John', profissão: 'Engenheiro de Software'
 // Função que recebe um array de produtos e retorna o total das depesas. (Os produtos possuem nome categoria e preço)
 
 function despesasTotais() {
-
+  
 }
 
 console.log(despesasTotais([{ nome: 'Notebook', categoria: 'Eletronicos', preco: 2500.99},

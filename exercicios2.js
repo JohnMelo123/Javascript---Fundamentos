@@ -1,5 +1,3 @@
-const { isNumber } = require("lodash")
-
 // Função retornada com template string:
 function saudacao (nome) { 
     return 'Olá, ' + nome + '!'
@@ -203,14 +201,8 @@ console.log(ObjetoParaArray({ nome: 'John', profissão: 'Engenheiro de Software'
 
 // Função que recebe um array de produtos e retorna o total das depesas. (Os produtos possuem nome categoria e preço)
 
-function despesasTotais(produtos = [{}]) {
-  let total = 0
-  for(let p in produtos) { 
-    if(Object.values(produtos) === Number.isFinite(produtos)) {
-    total += Object.values(produtos[{p}])
-    }
-  }
-  return total
+function despesasTotais() {
+
 }
 
 console.log(despesasTotais([{ nome: 'Notebook', categoria: 'Eletronicos', preco: 2500.99},
@@ -222,10 +214,10 @@ console.log(despesasTotais([{ nome: 'Carro', categoria: 'Automóveis', preco: 10
 
 /* Função que recebe um array com uma quantidade indeterminada de números, e retorna a média simples desses números.*/
 
-function calcularMedia(numeros = [...numeros]) {
+function calcularMedia(numeros) {
     let soma = 0
-    for ( let n in numeros) {
-        soma += numeros[n]
+    for ( let n of numeros) {
+        soma += n
     }
     let media = soma / numeros.length
     return media
@@ -233,5 +225,42 @@ function calcularMedia(numeros = [...numeros]) {
 console.log(calcularMedia([55, 45]))
 console.log(calcularMedia([1, 2, 3, 4, 5]))
 console.log(calcularMedia([0, 10]))
+console.log(calcularMedia([6.7, 3.3]))
+
+
+/* Função que recebe a base e altura de um triângulo e retorna a área desse triângulo (A precisão deve ser de duas casa decimais arredondando se necessário)*/
+function areaDoTriangulo(base, altura) {
+  let resultado = (base * altura) / 2
+  return resultado.toFixed(2)
+
+}
+console.log(areaDoTriangulo(10, 15))
+console.log(areaDoTriangulo(45.6, 21))
+console.log(areaDoTriangulo(9, 5))
+
+/* Função que recebe um array de números e retorna o menor número desse array */
+function menorNumero(numeros) {
+  let menor = numeros[0]
+  for(let n of numeros) {
+    if(n < menor) {
+      menor = n
+    }
+  }
+  return menor
+}
+
+function menorNumero(numeros) {
+  let menor = numeros[0]
+  numeros.forEach(function verificar(numero) {
+    if(numero < menor) {
+      menor = numero
+    }
+   }
+  )
+  return menor
+}
+console.log(menorNumero([10, 5, 35, 65]))
+console.log(menorNumero([5, -15, 50, 3]))
+console.log(menorNumero([1, 2, 3, 4, 5]))
 
 

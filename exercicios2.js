@@ -283,4 +283,99 @@ console.log(funcaoDaSorte(10))
 console.log(funcaoDaSorte(5))
 console.log(funcaoDaSorte(5))
 
+/* Função que recebe como parametro um número de 1 a 10. Internamente, na função será gerado um número aleatório 
+de 1 a 10. A função deverá retornar se o parametro de entrada foi igual ao número sorteado internamente.
+Se o valor fornecido for sorteado, retorne "Parabens!, o numero sorteado foi X". Se não, retorne "Que pena! o número sorteado foi X*/
+function funcaoDaSorte(numero) {
+  let numAleatorio = Math.floor(Math.random() * (10))+ 1;
+  if(numero === numAleatorio) { 
+    return `Parabéns!! o número sorteado foi o ${numAleatorio}`
+  } else {
+    return `Que pena! o número sorteado foi o ${numAleatorio}`
+  }
+}
+
+console.log(funcaoDaSorte(10))
+console.log(funcaoDaSorte(5))
+console.log(funcaoDaSorte(5))
+
+/* Função que recebe uma string como parâmetro e conta quantas palavras possui */
+
+function contarPalavras(string = "") {
+  let quantPalavra = 1
+  for(let caractere of string) {
+    if( caractere === " "){
+    quantPalavra ++
+    } 
+  }
+  return quantPalavra
+}
+
+console.log(contarPalavras("Sou uma frase"))
+console.log(contarPalavras("Me divirto aprendendo a programar"))
+
+/* Função que recebe um caractere e uma string como parâmetros e retorna a quantidade de vezes que o caractere se repete na string. (a função deverá ser case sensitive, ou seja, diferenciar maiusculas de minusculas)*/ 
+function contarCaractere(caractere, string = ""){
+  let quant = 0
+  for(let letra of string) {
+    if(caractere === letra) {
+      quant ++
+    }
+  }
+  return quant
+}
+
+console.log(contarCaractere("r", "A sorte favorece os audazes"))
+console.log(contarCaractere("c", "Conhece-te a ti mesmo"))
+
+/* Função que recebe dois parâmetros: uma palavra (string) e um array de strings. A função deverá filtrar e retornar apenas as palavras do array que contenham a string passada no primeiro parâmetro. */
+
+function buscarPalavraSemelhantes(palavra, arrayDeString = [""]){
+  return arrayDeString.filter((string) => {
+    return string.includes(palavra) 
+  })
+}
+console.log(buscarPalavraSemelhantes("pro", ["programação", "mobile", "profissional"]))
+console.log(buscarPalavraSemelhantes("python", ["javascript", "java", "c++"]))
+console.log(buscarPalavraSemelhantes("game", ["gamedesign", "game developement", "art direction"]))
+
+
+/* Função que recebe uma string como parametro e retorna a string somente com as consoantes, sem as vogais. */
+
+function removerVogais(string) {
+  let vogais = ["a", "e", "i", "o", "u"] 
+  let palavrafinal = ""
+  for(let letra of string) {
+    if(!vogais.includes(letra)){
+      palavrafinal += letra
+    }
+  }
+  return palavrafinal
+}
+console.log(removerVogais("Cod3r"))
+console.log(removerVogais("Programação"))
+console.log(removerVogais("Orientação a objetos"))
+
+/* Função que recebe um objeto como parametro e retorna um outro objeto ao objeto recebido como parametro, porém com as posições das chaves e valores invertidos. */
+
+// Estrutura for/in:
+function inverter(obj) {
+  let objNovo = {}
+  for(chave in obj) {
+    objNovo[obj[chave]] = chave
+  }
+ return objNovo
+}
+console.log(inverter({lapis: 1, caneta: 2, borracha: 3}))
+
+// metodo forEach pelo Object.entries:
+function inverter(obj) {
+  novoObj = {}
+  Object.entries(obj).forEach(([chave, valor]) => {
+    novoObj[valor] = chave
+  })
+ return novoObj
+}
+console.log(inverter({a: 1, b: 2, c: 3}))
+
 

@@ -274,7 +274,7 @@ console.log(menorNumero([1, 2, 3, 4, 5]))
 
 /* Função que recebe como parametro um número de 1 a 10. Internamente, na função será gerado um número aleatório 
 de 1 a 10. A função deverá retornar se o parametro de entrada foi igual ao número sorteado internamente.
-Se o valor fornecido for sorteado, retorne "Parabens!, o numero sorteado foi X". */
+Se o valor fornecido for sorteado, retorne "Parabens!, o numero sorteado foi X". Se não, retorne "Que pena! o número sorteado foi X*/
 function funcaoDaSorte(numero) {
 
 }
@@ -283,9 +283,7 @@ console.log(funcaoDaSorte(10))
 console.log(funcaoDaSorte(5))
 console.log(funcaoDaSorte(5))
 
-/* Função que recebe como parametro um número de 1 a 10. Internamente, na função será gerado um número aleatório 
-de 1 a 10. A função deverá retornar se o parametro de entrada foi igual ao número sorteado internamente.
-Se o valor fornecido for sorteado, retorne "Parabens!, o numero sorteado foi X". Se não, retorne "Que pena! o número sorteado foi X*/
+
 function funcaoDaSorte(numero) {
   let numAleatorio = Math.floor(Math.random() * (10))+ 1;
   if(numero === numAleatorio) { 
